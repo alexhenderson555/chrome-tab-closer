@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Auto Tab Closer",
-  "version": "1.0",
-  "description": "Automatically closes tabs inactive for more than 1 hour",
+  "version": "1.1.0",
+  "description": "Closes inactive background tabs after an idle period you choose in the popup (15 min to 6 hours).",
   "permissions": ["tabs", "alarms", "storage"],
   "background": {
     "service_worker": "background.js"

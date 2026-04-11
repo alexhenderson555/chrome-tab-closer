@@ -1,6 +1,6 @@
 # Auto Tab Closer (Chrome extension)
 
-Closes browser tabs that have been inactive for more than **1 hour**.
+Closes **background** tabs that stay inactive longer than the threshold you set in the popup (**15 minutes** to **6 hours**). The active tab and tabs playing audio are not closed.
 
 ## Load unpacked
 
