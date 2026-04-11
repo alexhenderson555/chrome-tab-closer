@@ -1,15 +1,28 @@
-# Auto Tab Closer (Chrome extension)
+# Auto Tab Closer (расширение Chrome)
 
-Closes **background** tabs that stay inactive longer than the threshold you choose in the extension popup (**15 minutes** to **6 hours**). The active tab and tabs playing audio are not closed. Default idle period if nothing was saved yet: **1 hour** (see `DEFAULT_TIMEOUT_MIN` in `background.js`).
+## Что делает продукт
 
-## Load unpacked
+Закрывает **фоновые** вкладки, которые долго не были активны (выбранный интервал **от 15 минут до 6 часов**). Активная вкладка и вкладки с воспроизведением звука не трогаются. Если пользователь ещё не сохранял настройки, по умолчанию используется **1 час** (`DEFAULT_TIMEOUT_MIN` в `background.js`).
 
-1. Open `chrome://extensions/`.
-2. Enable **Developer mode**.
-3. **Load unpacked** → select this folder (`chrome-tab-closer`).
+## Преимущества
 
-Requires permissions: **tabs**, **alarms**, **storage** (see `manifest.json`).
+- Настройка таймаута из **popup** без правки кода.
+- Включение/выключение одним переключателем.
+- Минимальные разрешения: **tabs**, **alarms**, **storage** (см. `manifest.json`).
 
-## Adjust timeout
+## Установка
 
-Use the **Close after** dropdown in the popup (15 / 30 / 60 / 120 / 180 / 360 minutes). The choice is stored in `chrome.storage.local`. To change defaults or add new presets, edit `popup.html` (`#timeoutSelect`) and optionally `DEFAULT_TIMEOUT_MIN` in `background.js`.
+1. Откройте `chrome://extensions/`.
+2. Включите **Режим разработчика**.
+3. **Загрузить распакованное расширение** → укажите папку `chrome-tab-closer`.
+
+**Смена интервала:** в popup выберите **Close after** (15 / 30 / 60 / 120 / 180 / 360 минут). Значение хранится в `chrome.storage.local`. Новые пресеты: правка `#timeoutSelect` в `popup.html` и при необходимости `DEFAULT_TIMEOUT_MIN` в `background.js`.
+
+## Траблшутинг
+
+| Проблема | Что проверить |
+|----------|----------------|
+| Расширение не появилось | Папка должна содержать `manifest.json` и `background.js`; нет ли ошибок на странице расширений. |
+| Закрывает «не те» вкладки | Убедитесь, что на активной вкладке периодически кликаете; фоновые с аудио помечаются активными при `audible`. |
+| Настройка сбрасывается | Редко — сброс данных сайта для расширений; проверьте, не чистит ли браузер `storage` агрессивными утилитами. |
+| После обновления Chrome странное поведение | Перезагрузите расширение (кнопка обновления на `chrome://extensions/`). |
